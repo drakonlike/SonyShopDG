@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///C:/Users/MSI/Downloads/template%20(1).html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SonyShopDG — PS Plus и топ-игры</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0c0c14, #1a1a2e);
+      color: #f0f0f8;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0, 112, 243, 0.5), transparent);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #00c6ff, #0070f3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #a0a0c0;
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      font-size: 1.25rem;
+      color: #d0d0e8;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    section {
+      margin: 60px 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #e0e0ff;
+      letter-spacing: -0.3px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      height: 340px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 100, 255, 0.4);
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 50%);
+      z-index: 1;
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px;
+      color: white;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .card-duration {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .price-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .old-price {
+      color: #ddd;
+      text-decoration: line-through;
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .price {
+      color: #00eeff;
+      font-weight: 800;
+      font-size: 1.4rem;
+    }
+
+    .telegram-cta {
+      text-align: center;
+      margin: 60px 0 40px;
+    }
+
+    .telegram-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #0070f3, #00a8ff);
+      color: white;
+      padding: 16px 42px;
+      border-radius: 60px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0, 112, 243, 0.4);
+      border: none;
+      letter-spacing: 0.5px;
+    }
+
+    .telegram-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 112, 243, 0.6);
+    }
+
+    .telegram-btn::before {
+      content: "💬 ";
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 0;
+      color: #7a7aa5;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .intro p {
+        font-size: 1.1rem;
+      }
+      .card {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎮 SonyShopDG</h1>
+    <p class="subtitle">Официальные цифровые коды PS Plus и игр для PlayStation</p>
+  </header>
+
+  <div class="container">
+    <div class="intro">
+      <p>Мгновенная доставка через Telegram. Надёжно, быстро и по лучшим ценам!</p>
+    </div>
+
+    <!-- Подписки PS Plus — Украина -->
+    <section>
+      <h2>Подписки PS Plus — Украина</h2>
+      <div class="cards">
+        <!-- Essential -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Основной</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">249 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Основной</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">649 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Основной</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">2 299 ₴</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Экстра</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">399 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Экстра</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">1 099 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Экстра</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">3 899 ₴</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deluxe -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Люкс</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">449 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Люкс</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">1 249 ₴</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Люкс</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">4 499 ₴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подписки PS Plus — Турция -->
+    <section>
+      <h2>Подписки PS Plus — Турция</h2>
+      <div class="cards">
+        <!-- Essential -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Essential</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">290 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Essential</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">790 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Essential</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">2 890 ₺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Extra</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">450 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Extra</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">1 250 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Extra</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">4 390 ₺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deluxe -->
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Deluxe</div>
+            <div class="card-duration">1 месяц</div>
+            <div class="price-container">
+              <span class="price">490 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Deluxe</div>
+            <div class="card-duration">3 месяца</div>
+            <div class="price-container">
+              <span class="price">1 350 ₺</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background-image: url(&#39;https://avatars.mds.yandex.net/get-mpic/5210681/2a00000191dc8c9cf45e40957a2a9950838b/900x1200&#39;);">
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <div class="card-title">PS+ Deluxe</div>
+            <div class="card-duration">12 месяцев</div>
+            <div class="price-container">
+              <span class="price">4 990 ₺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 лучших игр в вашей стране -->
+<section>
+      <h2>Новинки и акции</h2>
+      <div class="cards">
+        <div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202508/2119/4b509ab2aa39334b32104ddf5d62bc47e26cfc9b491b65b4.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Call of Duty®: Black Ops 7 - Набор Cross-Gen</div>
+    <div class="card-duration">PS5, PS4</div>
+    <div class="price-container">
+      <span class="old-price">₴3 399,00</span>
+      <span class="price">₴2 889,15</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202507/1617/2e757ffb0a6bb4b91af84db64e0183d725e56e5354f45eba.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Стандартное издание EA SPORTS FC™ 26 для PS4 и PS5</div>
+    <div class="card-duration">PS5, PS4</div>
+    <div class="price-container">
+      <span class="old-price">₴2 399,00</span>
+      <span class="price">₴1 199,50</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202511/2115/ae183c63bbeb38d05ecce96aa7f693b4a3769a1835020b63.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">DEATH STRANDING 2: ON THE BEACH</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 199,00</span>
+      <span class="price">₴1 649,25</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/2509/ec1eec85d9130210701491db769cb9874cc09f6512ebca20.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">NBA 2K26 для PS5®</div>
+    <div class="card-duration">PS5, PS4</div>
+    <div class="price-container">
+      <span class="old-price">₴3 499,00</span>
+      <span class="price">₴1 574,55</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/2518/d860342b080b9fe71ab647f19f989159bc9d9836fff18d9a.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Издание NBA 2K26 Superstar Edition</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴4 370,00</span>
+      <span class="price">₴1 966,50</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202412/2018/6d3fddf363563ef352c729c8f5077056ab342fd0a9daae9b.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Assassin’s Creed Shadows</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 299,00</span>
+      <span class="price">₴1 379,40</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202508/2815/823fe7dc9bccf2a6158871332fc63409e0b4671613a275c0.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Assassin's Creed Shadows Premium Edition</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴3 399,00</span>
+      <span class="price">₴2 209,35</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202507/2514/606363ddf40fc2a7ec23f78f5310de1d41008d316dc2c98d.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Battlefield™ 6</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 399,00</span>
+      <span class="price">₴2 039,15</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202507/2917/3bcfe09c4fbb3890f6c45a5cf9464570e36f2b08770187a2.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Battlefield™ 6: издание «Фантом»</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴3 499,00</span>
+      <span class="price">₴2 974,15</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202306/1300/82533c322ca21c02f7597824f048f8f6d6d148d519ecc304.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Marvel’s Человек-Паук 2</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 299,00</span>
+      <span class="price">₴1 149,50</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Clair Obscur: Expedition 33</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴1 499,00</span>
+      <span class="price">₴1 199,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202501/1615/78e192c891191928ad8f7f023f00c37acf227adec934071f.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Clair Obscur: Expedition 33 – Deluxe Edition Upgrade</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴359,00</span>
+      <span class="price">₴305,15</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/0210/7c5546b3439d6f2a871b6d1e957b1718fe629bb5b064b8da.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Borderlands®4</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 999,00</span>
+      <span class="price">₴2 399,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/0210/f6d5bad2e5f3ac0e4955c13922699c918917d271fada7fbb.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Издание Borderlands 4 Super Deluxe Edition</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴5 599,00</span>
+      <span class="price">₴4 479,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202504/0914/ccad4abd77d40d3b3c7d77b8e4c9024fae86df781334ed93.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Ready or Not</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴1 499,00</span>
+      <span class="price">₴1 199,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/1311/1c3dc920027ac884bcfeb56173ff555bf8352d3d086b78f3.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Ready or Not: Home Invasion</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴329,00</span>
+      <span class="price">₴263,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/1311/67c86f2a9d1c18af06a43d5f9fa30197c036ab31acefd4a9.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Ready or Not: Dark Waters</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴329,00</span>
+      <span class="price">₴263,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202506/2609/2553832b1671be374dbc44babe7331d34469f90bf7a4e754.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Ready or Not: Mission Pass</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴649,00</span>
+      <span class="price">₴519,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202505/1521/44c15449fbe9485987e27e2fa2c86008a7b4a89d9ab7e0a8.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">F1® 25</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴2 399,00</span>
+      <span class="price">₴1 199,50</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202508/1808/63aa8266bc9987ecc84b1d5c94d8170e811021860fcd27f5.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Dying Light: The Beast</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴1 999,00</span>
+      <span class="price">₴1 599,20</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202412/1301/bf53eec311119801d096ef4c5e05ef0feb20c365e568e344.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">REMATCH</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴799,00</span>
+      <span class="price">₴599,25</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202505/1412/2d36bbdeb69a1f20fd4422fcada04e6b7ce46006d7cff482.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">REMATCH - Pro Edition Upgrade Pack</div>
+    <div class="card-duration">—</div>
+    <div class="price-container">
+      <span class="old-price">₴329,00</span>
+      <span class="price">₴296,10</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202505/1412/2e06d4283519831289633bb9dee5237b0eda4adaaaae6104.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">REMATCH - Elite Edition Upgrade Pack</div>
+    <div class="card-duration">—</div>
+    <div class="price-container">
+      <span class="old-price">₴649,00</span>
+      <span class="price">₴584,10</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="background-image: url(&#39;https://image.api.playstation.com/vulcan/ap/rnd/202502/2109/0c582584b280e3bf8872316fd4626ec084efaeb9ba436c65.png&#39;);">
+  <div class="card-overlay"></div>
+  <div class="card-content">
+    <div class="card-title">Split Fiction</div>
+    <div class="card-duration">PS5</div>
+    <div class="price-container">
+      <span class="old-price">₴1 599,00</span>
+      <span class="price">₴1 279,20</span>
+    </div>
+  </div>
+</div>
+    </div></section>
+
+    <div class="telegram-cta">
+      <a href="https://t.me/your_ps_games_bot" class="telegram-btn">Перейти в Telegram</a>
+      <p style="margin-top: 20px; color: #a0a0c0; font-size: 1.05rem;">После оплаты код приходит сразу в чат!</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 SonyShopDG. Все права защищены.<br>
+    Мы не являемся официальным представителем Sony Interactive Entertainment.
+  </footer>
+
+
+
+
+</body></html>
